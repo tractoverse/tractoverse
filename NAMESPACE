@@ -2,6 +2,10 @@
 
 export(install_core_packages)
 export(tractoverse_brand)
+export(tractoverse_ecosystem)
+export(tractoverse_ecosystem_file)
+export(tractoverse_logo)
+export(tractoverse_logo_file)
 export(tractoverse_packages)
 export(tractoverse_theme)
 importFrom(stats,setNames)

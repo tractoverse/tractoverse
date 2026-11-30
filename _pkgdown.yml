@@ -18,6 +18,10 @@ reference:
   - install_core_packages
   - tractoverse_brand
   - tractoverse_theme
+  - tractoverse_ecosystem
+  - tractoverse_ecosystem_file
+  - tractoverse_logo
+  - tractoverse_logo_file
 navbar:
   structure:
     left:

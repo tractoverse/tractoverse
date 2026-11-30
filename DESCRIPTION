@@ -31,13 +31,15 @@ Imports:
     rtists,
     riot (>= 1.2.0),
     toad (>= 0.1.0),
-    bot
+    bot,
+    png
 Suggests:
     knitr,
     quarto,
     rmarkdown,
     pkgdown,
-    remotes
+    remotes,
+    tinytest
 Remotes:
     tractoverse/fiber,
     tractoverse/master,
