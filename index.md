@@ -4,8 +4,8 @@ The tractoverse is a curated collection of R packages for the analysis
 of [diffusion MRI](https://en.wikipedia.org/wiki/Diffusion_MRI)
 tractography data, inspired by the tidyverse. Installing this
 meta-package installs and, with
-[`library(tractoverse)`](https://tractoverse.github.io/), attaches the
-whole family:
+[`library(tractoverse)`](https://github.com/tractoverse/tractoverse),
+attaches the whole family:
 
 | Package | Role | Signature color |
 |----|----|----|
@@ -59,8 +59,8 @@ Once installed, load the whole family in one call:
 library(tractoverse)
 ```
 
-[`library(tractoverse)`](https://tractoverse.github.io/) attaches the
-six core packages, so their functions
+[`library(tractoverse)`](https://github.com/tractoverse/tractoverse)
+attaches the six core packages, so their functions
 ([`fiber::bundle()`](https://tractoverse.github.io/fiber/reference/bundle.html),
 `master::simulate_bundle()`, …) are directly available, and
 [`tractoverse_packages()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_packages.md)
@@ -98,5 +98,5 @@ stylesheet for tractoverse Quarto / pkgdown sites.
 ## Code of conduct
 
 Please note that this project is released with a [Contributor Code of
-Conduct](https://tractoverse.github.io/tractoverse/CODE_OF_CONDUCT.html).
+Conduct](https://github.com/tractoverse/tractoverse/blob/main/CODE_OF_CONDUCT.md).
 By participating in this project you agree to abide by its terms.

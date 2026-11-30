@@ -27,9 +27,9 @@
 ## tractoverse 0.1.0
 
 - Initial release of the tractoverse meta-package: installs and, with
-  [`library(tractoverse)`](https://tractoverse.github.io/), attaches the
-  six core packages (fiber, master, rtists, riot, toad, bot) in one
-  call.
+  [`library(tractoverse)`](https://github.com/tractoverse/tractoverse),
+  attaches the six core packages (fiber, master, rtists, riot, toad,
+  bot) in one call.
 
 - [`install_core_packages()`](https://tractoverse.github.io/tractoverse/reference/install_core_packages.md)
   installs any selection of the family, preferring the CRAN release and

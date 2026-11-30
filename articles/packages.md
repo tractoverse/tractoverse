@@ -31,7 +31,8 @@ tractoverse::install_core_packages()
 tractoverse::install_core_packages(c("fiber", "bot"), force = TRUE)
 ```
 
-Once installed, [`library(tractoverse)`](https://tractoverse.github.io/)
+Once installed,
+[`library(tractoverse)`](https://github.com/tractoverse/tractoverse)
 attaches the whole family, and
 [`tractoverse_packages()`](https://tractoverse.github.io/tractoverse/articles/reference/tractoverse_packages.md)
 lists each package with its role.

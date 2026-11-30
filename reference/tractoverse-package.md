@@ -21,8 +21,6 @@ package websites and applications (see \[tractoverse_brand()\]).
 
 Useful links:
 
-- <https://tractoverse.github.io/>
-
 - <https://github.com/tractoverse/tractoverse>
 
 - <https://tractoverse.github.io/tractoverse/>
