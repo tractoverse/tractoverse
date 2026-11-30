@@ -62,7 +62,7 @@ library(tractoverse)
 [`library(tractoverse)`](https://github.com/tractoverse/tractoverse)
 attaches the six core packages, so their functions
 ([`fiber::bundle()`](https://tractoverse.github.io/fiber/reference/bundle.html),
-`master::simulate_bundle()`, …) are directly available, and
+`master::simulate_pyramidal_tract()`, …) are directly available, and
 [`tractoverse_packages()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_packages.md)
 lists the family.
 
@@ -78,6 +78,9 @@ tractoverse_packages()
 # Build a small bundle of streamlines with fiber
 sl <- fiber::streamline(points = cbind(X = 0, Y = 0, Z = seq(0, 1, length.out = 5)))
 fiber::bundle(list(sl))
+
+# Simulate a pyramidal tract with master
+master::simulate_pyramidal_tract()
 ```
 
 ## The shared brand

@@ -37,12 +37,12 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/tractoverse.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
+<li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-packages" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Packages</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-packages">
-<li><a class="dropdown-item" href="../articles/packages.html">The packages</a></li>
-    <li><a class="external-link dropdown-item" href="https://tractoverse.github.io/fiber/">fiber</a></li>
+<li><a class="external-link dropdown-item" href="https://tractoverse.github.io/fiber/">fiber</a></li>
     <li><a class="external-link dropdown-item" href="https://tractoverse.github.io/master/">master</a></li>
     <li><a class="external-link dropdown-item" href="https://tractoverse.github.io/rtists/">rtists</a></li>
     <li><a class="external-link dropdown-item" href="https://tractoverse.github.io/riot/">riot</a></li>
@@ -50,6 +50,7 @@
     <li><a class="external-link dropdown-item" href="https://tractoverse.github.io/bot/">bot</a></li>
   </ul>
 </li>
+<li class="active nav-item"><a class="nav-link" href="../articles/index.html">Articles</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">News</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -125,7 +126,7 @@
 </table>
 <section class="level2"><h2 id="installing-the-family">Installing the family<a class="anchor" aria-label="anchor" href="#installing-the-family"></a>
 </h2>
-<p>The simplest way to bring in any selection of the family is <a href="reference/install_core_packages.html"><code>install_core_packages()</code></a>, which prefers the CRAN release and falls back to the GitHub development branch:</p>
+<p>The simplest way to bring in any selection of the family is <a href="../reference/install_core_packages.html"><code>install_core_packages()</code></a>, which prefers the CRAN release and falls back to the GitHub development branch:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">#| eval: false</span></span>
 <span><span class="co"># Default: install all six core packages</span></span>
@@ -133,7 +134,8 @@
 <span></span>
 <span><span class="co"># …or just the ones you need, and force an upgrade</span></span>
 <span><span class="fu">tractoverse</span><span class="fu">::</span><span class="fu"><a href="../reference/install_core_packages.html">install_core_packages</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"fiber"</span>, <span class="st">"bot"</span><span class="op">)</span>, force <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p>Once installed, <code><a href="https://github.com/tractoverse/tractoverse" class="external-link">library(tractoverse)</a></code> attaches the whole family, and <a href="reference/tractoverse_packages.html"><code>tractoverse_packages()</code></a> lists each package with its role.</p>
+<p>Once installed, <code><a href="https://github.com/tractoverse/tractoverse" class="external-link">library(tractoverse)</a></code> attaches the whole family, and <a href="../reference/tractoverse_packages.html"><code>tractoverse_packages()</code></a> lists each package with its role.</p>
+<p>For a quick tour of the family in action, see the <a href="tractoverse.html">Get started</a> article; for how the meta-package itself is put together and extended, see <a href="tractoverse-api.html">For contributors: inside the meta-package</a>.</p>
 </section><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);

@@ -17,7 +17,7 @@ more about each one.
 ## Installing the family
 
 The simplest way to bring in any selection of the family is
-[`install_core_packages()`](https://tractoverse.github.io/tractoverse/articles/reference/install_core_packages.md),
+[`install_core_packages()`](https://tractoverse.github.io/tractoverse/reference/install_core_packages.md),
 which prefers the CRAN release and falls back to the GitHub development
 branch:
 
@@ -34,5 +34,11 @@ tractoverse::install_core_packages(c("fiber", "bot"), force = TRUE)
 Once installed,
 [`library(tractoverse)`](https://github.com/tractoverse/tractoverse)
 attaches the whole family, and
-[`tractoverse_packages()`](https://tractoverse.github.io/tractoverse/articles/reference/tractoverse_packages.md)
+[`tractoverse_packages()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_packages.md)
 lists each package with its role.
+
+For a quick tour of the family in action, see the [Get
+started](https://tractoverse.github.io/tractoverse/articles/tractoverse.md)
+article; for how the meta-package itself is put together and extended,
+see [For contributors: inside the
+meta-package](https://tractoverse.github.io/tractoverse/articles/tractoverse-api.md).
