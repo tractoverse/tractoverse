@@ -19,7 +19,7 @@ meta:
     short: tractoverse
     full: The tractoverse
   link:
-    home: https://tractoverse.github.io/
+    home: https://tractoverse.github.io/tractoverse/
     github: https://github.com/tractoverse
 
 logo:
@@ -52,8 +52,8 @@ color:
 
     # --- vibrant square hues (per-package signature colors) ---------------
     fiber-blue:   "#59aaea"   # fiber   : data-structure backbone
-    master-orange:"#ff9441"   # master  : bundle / microstructure simulator
-    rtists-purple:"#a980fc"   # rtists  : interactive 3D visualization
+    master-orange: "#ff9441"   # master  : bundle / microstructure simulator
+    rtists-purple: "#a980fc"   # rtists  : interactive 3D visualization
     riot-teal:    "#3ec4b2"   # riot    : I/O data flows
     toad-yellow: "#ffcf1b"   # toad    : curated reference datasets
     bot-green:    "#3fb950"   # bot     : bundle optimal transport

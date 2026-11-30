@@ -22,12 +22,29 @@ reference:
   - tractoverse_ecosystem_file
   - tractoverse_logo
   - tractoverse_logo_file
+articles:
+- title: Get started
+  desc: What the tractoverse is, how to install and load it, and a first tour
+    across the six core packages.
+  contents:
+  - tractoverse
+- title: The core packages
+  desc: The family in detail, with links to each package website.
+  contents:
+  - packages
+- title: For contributors
+  desc: What lives in the meta-package, how the shared brand is structured, and
+    how to extend the family.
+  contents:
+  - tractoverse-api
 navbar:
   structure:
     left:
+    - intro
     - reference
     - packages
     - articles
+    - news
     right: github
   components:
     reference:
@@ -36,8 +53,6 @@ navbar:
     packages:
       text: Packages
       menu:
-      - text: The packages
-        href: articles/packages.html
       - text: fiber
         href: https://tractoverse.github.io/fiber/
       - text: master
@@ -51,6 +66,8 @@ navbar:
       - text: bot
         href: https://tractoverse.github.io/bot/
     articles:
+      text: Articles
+      href: articles/index.html
+    news:
       text: News
       href: news/index.html
-
