@@ -10,5 +10,6 @@
 ^[.]?air[.]toml$
 ^\.vscode$
 ^README\.qmd$
+^CODE_OF_CONDUCT\.md$
 ^cran-comments\.md$
 ^vignettes$

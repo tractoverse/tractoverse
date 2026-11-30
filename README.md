@@ -2,7 +2,7 @@
 
 <!-- README.md is generated from README.qmd. Please edit that file -->
 
-# tractoverse <a href="https://tractoverse.github.io/"><img src="man/figures/logo.png" align="right" height="160" alt="tractoverse website" /></a>
+# tractoverse <a href="https://tractoverse.github.io/tractoverse/"><img src="man/figures/logo.png" align="right" height="160" alt="tractoverse website" /></a>
 
 <!-- badges: start -->
 
@@ -99,5 +99,5 @@ stylesheet for tractoverse Quarto / pkgdown sites.
 ## Code of conduct
 
 Please note that this project is released with a [Contributor Code of
-Conduct](https://tractoverse.github.io/tractoverse/CODE_OF_CONDUCT.html).
+Conduct](https://github.com/tractoverse/tractoverse/blob/main/CODE_OF_CONDUCT.md).
 By participating in this project you agree to abide by its terms.
