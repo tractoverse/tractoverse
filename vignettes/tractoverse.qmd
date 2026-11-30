@@ -1,0 +1,111 @@
+---
+title: "Get started"
+description: >
+  What the tractoverse is and how to get up and running: installing the
+  meta-package, loading the family, and a first tour across the six core
+  packages.
+editor_options:
+  chunk_output_type: console
+vignette: >
+  %\VignetteIndexEntry{Get started}
+  %\VignetteEngine{knitr::quarto}
+  %\VignetteEncoding{UTF-8}
+---
+
+The tractoverse is a curated family of R packages for the analysis of diffusion
+MRI tractography data, inspired by the tidyverse. It ships as a meta-package:
+`tractoverse` installs and attaches the six core packages in one call, and also
+carries their shared brand (colors, theme, logos and ecosystem diagram).
+
+| Package | Role | Website |
+|---------|------|---------|
+| **fiber** | Data structures (`streamline`, `bundle`, `bundle_set`) | <https://tractoverse.github.io/fiber/> |
+| **master** | Simulation of streamlines / bundles / bundle sets with microstructural parameters | <https://tractoverse.github.io/master/> |
+| **rtists** | Interactive 3D visualization | <https://tractoverse.github.io/rtists/> |
+| **riot** | Data I/O (through `rvtk`) | <https://tractoverse.github.io/riot/> |
+| **toad** | Tractography Open Atlases Data (companion dataset package) | <https://tractoverse.github.io/toad/> |
+| **bot** | Bundle Optimal Transport; statistical methods for tractography data | <https://tractoverse.github.io/bot/> |
+
+A fuller description of each package, with the dependencies among them, lives
+in the [packages](packages.html) article.
+
+## Installation
+
+The core packages are released on CRAN when available and developed on GitHub
+otherwise. The simplest way to bring in any selection of the family is
+[`install_core_packages()`](../reference/install_core_packages.html), which
+prefers the CRAN release and falls back to the development version:
+
+```{r}
+#| label: install
+#| eval: false
+# Default: install all six core packages
+tractoverse::install_core_packages()
+
+# …or just the ones you need, and force an upgrade
+tractoverse::install_core_packages(c("fiber", "bot"), force = TRUE)
+```
+
+## Loading the family
+
+Once installed, loading the meta-package also loads the six core packages:
+
+```{r}
+library(tractoverse)
+```
+
+[`tractoverse_packages()`](../reference/tractoverse_packages.html) lists the
+family with each package's role:
+
+```{r}
+tractoverse_packages()
+```
+
+## A first tour
+
+The packages share the same data structures (from `fiber`), so objects flow
+naturally from one package to the next. Build a small bundle of streamlines
+with `fiber`:
+
+```{r}
+sl <- fiber::streamline(points = cbind(X = 0, Y = 0, Z = seq(0, 1, length.out = 5)))
+bundle <- fiber::bundle(list(sl))
+bundle
+```
+
+`master` simulates biologically plausible streamlines and bundles, `riot`
+reads and writes tractography files (through `rvtk`), `rtists` visualizes the
+objects interactively, `toad` ships reference atlases and datasets, and `bot`
+implements statistical methods such as bundle optimal transport. Follow the
+links in the table above for the details and examples of each package.
+
+## The shared brand
+
+The family shares one visual identity. [`tractoverse_brand()`](../reference/tractoverse_brand.html)
+returns it as an R object: the dark shell, the six signature colors and the
+package roles. The palette matches the brand file shipped in
+`inst/brand/_brand.yml`:
+
+```{r}
+tractoverse_brand()$palette
+```
+
+[`tractoverse_theme()`](../reference/tractoverse_theme.html) points to the shared
+dark theme stylesheet for tractoverse Quarto / pkgdown sites, and
+[`tractoverse_logo()`](../reference/tractoverse_logo.html) /
+[`tractoverse_ecosystem()`](../reference/tractoverse_ecosystem.html) return the
+meta hex logo and the ecosystem diagram for embedding in your own documents.
+
+```{r}
+#| label: ecosystem
+#| results: asis
+cat(tractoverse_ecosystem())
+```
+
+## Where to go next
+
+- [The packages](packages.html): the family in detail, with
+  installation options.
+- [For contributors](tractoverse-api.html): what lives in the
+  meta-package, how the brand is structured, and how to extend the family.
+- Each package's website (links above) for its full reference and vignettes.

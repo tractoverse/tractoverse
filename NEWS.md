@@ -13,7 +13,8 @@
   package, or copies it to a user-chosen path.
 * The test suite moved from testthat to tinytest (unit tests live in
   `inst/tinytest/`, new tests cover the logo and brand helpers).
-* riot now requires v2.0.0 (renamed `read_bundle()`/`write_bundle()`, S7 model moved to fiber).
+* riot now requires v1.2.0 (the `read_bundle()`/`write_bundle()` I/O surface;
+  the S7 model lives in fiber).
 * toad now requires v0.1.0 (renamed from `mascot`, MIT-licensed code, new
   `import_bundle()` API and per-subject `TractSeg` dataset).
 
