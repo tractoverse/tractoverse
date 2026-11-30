@@ -1,9 +1,31 @@
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes
+0 errors | 0 warnings | 0 notes (blocking items below)
 
 * R CMD check was run locally on the `tractoverse_0.1.0.tar.gz` source tarball
-  with `--no-manual` and returned clean.
+  with `--no-manual --as-cran` and returned **1 WARNING** from CRAN incoming
+  feasibility (details below). Everything else, including the tinytest suite,
+  is clean.
+
+## CRAN incoming feasibility WARNING (to be resolved before submission)
+
+* `Unknown, possibly misspelled, fields in DESCRIPTION: 'Remotes'` — the
+  `Remotes:` field will be removed from DESCRIPTION before submission; it is
+  only used for GitHub dev installs.
+
+* `Strong dependencies not in the CRAN or BioC software repositories: master,
+  rtists, toad, bot` — four of the six core packages are not yet on CRAN. The
+  plan is for each of fiber, master, rtists, riot, toad, bot to be submitted to
+  CRAN (fiber and riot are expected to be ready first; master, rtists, toad and
+  bot are still in development). tractoverse will be submitted once all six are
+  on CRAN.
+
+## URL check note
+
+* The README Code of Conduct link was 404 in a local `--as-cran` run because
+  `CODE_OF_CONDUCT.md` was not yet on the default branch at check time; it ships
+  in this repository on `main` (validated 200 after merge) and the check will
+  be re-run at submission time.
 
 ## Reverse dependencies
 
