@@ -349,11 +349,13 @@ tractoverse_ecosystem <- function() {
 tractoverse_ecosystem_file <- function(path = NULL) {
   src <- system.file("brand", "ecosystem.svg", package = "tractoverse")
   if (!nzchar(src)) {
+    # nocov start - unreachable: the diagram always ships with the installed package
     stop(
       "tractoverse is not installed with the ecosystem diagram; ",
       "reinstall the package.",
       call. = FALSE
     )
+    # nocov end
   }
   if (is.null(path)) {
     return(src)

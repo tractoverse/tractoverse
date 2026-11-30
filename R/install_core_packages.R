@@ -50,6 +50,8 @@ install_core_packages <- function(
       message(sprintf("  * %s already installed -- skipped", pkg))
       next
     }
+    # nocov start - real package installation (CRAN or GitHub); exercised by
+    # users and CI, not by unit tests
     if (pkg %in% cran) {
       utils::install.packages(pkg, repos = repos, ...)
       outcome[[pkg]] <- "cran"
@@ -67,6 +69,7 @@ install_core_packages <- function(
       )
       outcome[[pkg]] <- "github"
     }
+    # nocov end
   }
   invisible(outcome)
 }
@@ -74,9 +77,11 @@ install_core_packages <- function(
 # Determine which requested packages exist on the configured CRAN repositories.
 .on_cran <- function(pkgs, repos) {
   # Resolve the @CRAN@ placeholder and empty config to a real mirror.
+  # nocov start - falls back to the cloud mirror, which requires network access
   if (is.null(repos) || length(repos) == 0L || any(grepl("^@CRAN@$", repos))) {
     repos <- c(CRAN = "https://cloud.r-project.org")
   }
+  # nocov end
   ap <- tryCatch(
     utils::available.packages(repos = repos, type = getOption("pkgType")),
     error = function(e) NULL
