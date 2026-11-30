@@ -41,7 +41,15 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="tractoverse-development-version">tractoverse (development version)<a class="anchor" aria-label="anchor" href="#tractoverse-development-version"></a></h2>
-<ul><li>riot now requires v2.0.0 (renamed <code>read_bundle()</code>/<code>write_bundle()</code>, S7 model moved to fiber).</li>
+<ul><li>
+<code><a href="../reference/tractoverse_logo.html">tractoverse_logo()</a></code> returns the meta hex logo as a pixel array and <code><a href="../reference/tractoverse_logo_file.html">tractoverse_logo_file()</a></code> returns (or copies) its path, matching the <code>tractoverse_ecosystem[_file]()</code> pattern for the shared brand assets.</li>
+<li>The meta hex logo shipped with the package was regenerated from scratch (<code>data-raw/compose-hex-logo.R</code>, deterministic, base R + png) and now matches the artwork’s six signature-colour strand bundles radiating from the centre to the vertex discs.</li>
+<li>
+<code><a href="../reference/tractoverse_ecosystem.html">tractoverse_ecosystem()</a></code> rebuilds the tractoverse ecosystem flowchart as a static SVG string, using the shared brand palette.</li>
+<li>
+<code><a href="../reference/tractoverse_ecosystem_file.html">tractoverse_ecosystem_file()</a></code> returns the path to the SVG shipped with the package, or copies it to a user-chosen path.</li>
+<li>The test suite moved from testthat to tinytest (unit tests live in <code>inst/tinytest/</code>, new tests cover the logo and brand helpers).</li>
+<li>riot now requires v2.0.0 (renamed <code>read_bundle()</code>/<code>write_bundle()</code>, S7 model moved to fiber).</li>
 <li>toad now requires v0.1.0 (renamed from <code>mascot</code>, MIT-licensed code, new <code>import_bundle()</code> API and per-subject <code>TractSeg</code> dataset).</li>
 </ul></div>
     <div class="section level2">

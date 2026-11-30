@@ -2,6 +2,23 @@
 
 ## tractoverse (development version)
 
+- [`tractoverse_logo()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_logo.md)
+  returns the meta hex logo as a pixel array and
+  [`tractoverse_logo_file()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_logo_file.md)
+  returns (or copies) its path, matching the
+  `tractoverse_ecosystem[_file]()` pattern for the shared brand assets.
+- The meta hex logo shipped with the package was regenerated from
+  scratch (`data-raw/compose-hex-logo.R`, deterministic, base R + png)
+  and now matches the artwork’s six signature-colour strand bundles
+  radiating from the centre to the vertex discs.
+- [`tractoverse_ecosystem()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_ecosystem.md)
+  rebuilds the tractoverse ecosystem flowchart as a static SVG string,
+  using the shared brand palette.
+- [`tractoverse_ecosystem_file()`](https://tractoverse.github.io/tractoverse/reference/tractoverse_ecosystem_file.md)
+  returns the path to the SVG shipped with the package, or copies it to
+  a user-chosen path.
+- The test suite moved from testthat to tinytest (unit tests live in
+  `inst/tinytest/`, new tests cover the logo and brand helpers).
 - riot now requires v2.0.0 (renamed `read_bundle()`/`write_bundle()`, S7
   model moved to fiber).
 - toad now requires v0.1.0 (renamed from `mascot`, MIT-licensed code,
