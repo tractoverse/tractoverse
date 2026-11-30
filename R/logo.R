@@ -18,10 +18,12 @@
 tractoverse_logo <- function() {
   src <- system.file("brand", "logos", "tractoverse.png", package = "tractoverse")
   if (!nzchar(src)) {
+    # nocov start - unreachable: the logo always ships with the installed package
     stop(
       "tractoverse is not installed with the hex logo; reinstall the package.",
       call. = FALSE
     )
+    # nocov end
   }
   png::readPNG(src)
 }
@@ -44,10 +46,12 @@ tractoverse_logo <- function() {
 tractoverse_logo_file <- function(path = NULL) {
   src <- system.file("brand", "logos", "tractoverse.png", package = "tractoverse")
   if (!nzchar(src)) {
+    # nocov start - unreachable: the logo always ships with the installed package
     stop(
       "tractoverse is not installed with the hex logo; reinstall the package.",
       call. = FALSE
     )
+    # nocov end
   }
   if (is.null(path)) {
     return(src)
