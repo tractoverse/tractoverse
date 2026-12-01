@@ -99,7 +99,10 @@ meta hex logo and the ecosystem diagram for embedding in your own documents.
 ```{r}
 #| label: ecosystem
 #| results: asis
+#| echo: false
+cat('<div class="ecosystem-card" style="background: #ffffff; padding: 1.5rem; border-radius: 8px; margin: 1rem 0;">')
 cat(tractoverse_ecosystem())
+cat('</div>')
 ```
 
 ## Where to go next
