@@ -68,8 +68,6 @@ navbar:
     articles:
       text: Articles
       menu:
-      - text: Get started
-        href: articles/tractoverse.html
       - text: The core packages
         href: articles/packages.html
       - text: For contributors
