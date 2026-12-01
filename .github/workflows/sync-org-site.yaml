@@ -1,0 +1,71 @@
+# Sync brand assets (logos + ecosystem diagram) from this package to the
+# tractoverse org landing page (tractoverse/tractoverse.github.io, published
+# directly from `main`). This package is the single source of truth: the org
+# site should never require a manual copy when assets change.
+#
+# Notes:
+# - Pushing to the org site requires the `admin` permission because its `main`
+#   branch is protected (1 required review). A cross-repo push also needs a
+#   PAT: `GITHUB_TOKEN` cannot push to another repository, and a deploy key
+#   would be subject to the review rule.
+# - Create a fine-grained PAT owned by tractoverse with `Contents: Read and
+#   write` on tractoverse/tractoverse.github.io and store it in this repo's
+#   secrets as `ORG_SITE_PAT`.
+on:
+  push:
+    paths:
+      - inst/brand/**
+    branches: [main]
+  workflow_dispatch:
+
+name: sync-org-site.yaml
+
+permissions: read-all
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out this package (sparse, brand assets only)
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: inst/brand
+
+      - name: Configure git
+        run: |
+          git config user.name "tractoverse[bot]"
+          git config user.email "tractoverse[bot]@users.noreply.github.com"
+
+      - name: Check out the org site
+        uses: actions/checkout@v6
+        with:
+          repository: tractoverse/tractoverse.github.io
+          token: ${{ secrets.ORG_SITE_PAT }}
+          path: org-site
+
+      - name: Copy brand assets
+        run: |
+          cp inst/brand/logos/*.png org-site/
+          cp inst/brand/ecosystem.svg org-site/
+
+      - name: Verify and report changes
+        id: changed
+        run: |
+          cd org-site
+          if ! git diff --quiet; then
+            git status --short
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push to the org site
+        if: steps.changed.outputs.changed == 'true'
+        run: |
+          cd org-site
+          git add tractoverse.png bot.png fiber.png master.png riot.png rtists.png toad.png ecosystem.svg
+          git commit -m "Sync brand assets from tractoverse ${{ github.sha }}
+          [skip ci]"
+          git push origin main
