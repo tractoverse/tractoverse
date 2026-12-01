@@ -1,12 +1,16 @@
 # compose-hex-logo.R - regenerate the tractoverse META-package hex logo from scratch.
 #
-# This script draws the dark meta hexagon: an opaque #121C18 canvas, two
-# concentric grey hexagon outlines, six solid signature-colour discs at the
-# hexagon vertices, and six signature-colour bundles of three thin wavy
-# streamlines radiating from near the centre to each vertex disc. It is the
-# dashboard logo for the whole package family. compose-logo.R builds the
-# per-package LIGHT-BG logos and must NOT be repurposed; this script is
-# solely the meta-package sticker.
+# This script draws the dark meta hexagon on a brand-black tile framed by a
+# rounded-square border: an opaque #0d1117 canvas, two concentric grey
+# hexagon outlines, six solid signature-colour discs at the hexagon vertices,
+# and six signature-colour bundles of three thin wavy streamlines radiating
+# from near the centre to each vertex disc. Since 2026-12 the canvas also
+# carries a rounded-square border ring (brand `--border` #30363d, 1px at the
+# 140px display height, i.e. ~7px at 1024px) matching the org landing page's
+# `.hero .logo` frame, so the logo is self-contained on any background.
+# It is the dashboard logo for the whole package family. compose-logo.R
+# builds the per-package LIGHT-BG logos and must NOT be repurposed; this
+# script is solely the meta-package sticker.
 #
 # All geometry and colours were MEASURED from the shipped artwork
 # (inst/brand/logos/tractoverse.png == man/figures/logo.png, md5
@@ -29,7 +33,16 @@
 # ---------------------------------------------------------------------------
 W <- 1024L
 H <- 1024L
-BG <- c(18, 28, 24)                       # #121C18 canvas (fully opaque)
+BG <- c(13, 17, 23)                       # #0d1117 brand-black tile (fully opaque)
+
+# Rounded-square border ring (baked in since 2026-12): brand --border #30363d,
+# 1px at the 140px display height => ~7px at 1024px; corner radius 8px at
+# 140px => ~58px at 1024px. The ring matches the org landing page frame so the
+# logo is self-contained anywhere.
+TILE_INSET <- 4                           # black tile inside the ring (keeps the 7px band fully on-canvas)
+BORDER_W <- 7                             # border ring thickness (px)
+BORDER_COL <- c(48, 54, 61)               # #30363d brand border
+CORNER_R <- 58                            # rounded-corner radius (px)
 
 HEX_CX <- 512.5                            # hexagon centre
 HEX_CY <- 512.5
@@ -117,6 +130,16 @@ polyline_dist <- function(px, py, vx, vy) {
   dmin
 }
 
+# distance from each pixel to the core square S (the Minkowski summand of the
+# rounded square): the rounded-square outline is exactly where this equals
+# CORNER_R, and the ring band straddles that outline
+rounded_square_dist <- function(px, py, cx = W / 2, cy = H / 2) {
+  half <- (W / 2) - TILE_INSET - CORNER_R
+  ax <- pmax(abs(px - cx) - half, 0)
+  ay <- pmax(abs(py - cy) - half, 0)
+  sqrt(ax^2 + ay^2)
+}
+
 # blend colour `col` (0..1) over an RGB flat matrix with coverage alpha
 blend <- function(flat, alpha, col) {
   w <- which(alpha > 0)
@@ -134,6 +157,12 @@ blend <- function(flat, alpha, col) {
 compose_meta_logo <- function(W = 1024L, H = 1024L) {
   g <- grid_xy(W, H)
   flat <- matrix(rep(BG / 255, each = W * H), nrow = W * H, ncol = 3)
+
+  # rounded-square border ring (brand --border), straddling the rounded square
+  # TILE_INSET from the canvas edge
+  drs <- rounded_square_dist(g$x, g$y)
+  ring_alpha <- pmax(0, 1 - abs(drs - CORNER_R) / (BORDER_W / 2))
+  flat <- blend(flat, ring_alpha, BORDER_COL / 255)
 
   # hexagon outlines: stroke band along each closed hexagon
   vo <- hex_vertices_local(HEX_R_OUT, HEX_CX, HEX_CY)
