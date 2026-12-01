@@ -435,3 +435,23 @@ should be structurally identical to the shipped ones (tract axis col
 260, same bbox, glyph fills the hexagon); verify visually via the
 Positron Plots pane before overwriting `inst/brand/logos/` (back up
 first).
+
+## 2026-12: meta logo on a brand-black rounded-square tile
+
+The meta hex logo (`inst/brand/logos/tractoverse.png` ==
+`man/figures/logo.png`) is now self-contained on any background: the
+artwork (hexagon outlines, disc centers, strand bundles, all 6 palette
+colors) is unchanged, but the canvas background moved from opaque
+`#121C18` to the brand `black` `#0d1117` and a rounded-square border
+ring is baked in (brand `border` `#30363d`, ~7px at 1024px = 1px at the
+140px display height, corner radius ~58px = 8px at 140px). This matches
+the tractoverse org landing page (`tractoverse/tractoverse.github.io`)
+hero frame so the PNG stands alone against any page color.
+
+Provenance: `data-raw/compose-hex-logo.R` constants (`BG`, `TILE_INSET`,
+`BORDER_W`, `BORDER_COL`, `CORNER_R`, `rounded_square_dist()`) and
+`compose_meta_logo()`; re-generated with
+`Rscript data-raw/compose-hex-logo.R --write`. Core artwork changed 0 px
+in the diff report; the 1.1% diff is exactly the new tile + ring. Bias
+free: hex geometry constants were MEASURED from the 2026-08 artwork; the
+tile/border scales are pure CSS values.

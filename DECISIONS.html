@@ -170,6 +170,11 @@
 <p><strong>Determinism</strong>: screenshot, compose, and crown-strat are all deterministic (two screenshots of one scene are byte-identical; crown indices reproduce exactly from the cached bundles). Regenerated logos should be structurally identical to the shipped ones (tract axis col 260, same bbox, glyph fills the hexagon); verify visually via the Positron Plots pane before overwriting <code>inst/brand/logos/</code> (back up first).</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="id_2026-12-meta-logo-on-a-brand-black-rounded-square-tile">2026-12: meta logo on a brand-black rounded-square tile<a class="anchor" aria-label="anchor" href="#id_2026-12-meta-logo-on-a-brand-black-rounded-square-tile"></a></h2>
+<p>The meta hex logo (<code>inst/brand/logos/tractoverse.png</code> == <code>man/figures/logo.png</code>) is now self-contained on any background: the artwork (hexagon outlines, disc centers, strand bundles, all 6 palette colors) is unchanged, but the canvas background moved from opaque <code>#121C18</code> to the brand <code>black</code> <code>#0d1117</code> and a rounded-square border ring is baked in (brand <code>border</code> <code>#30363d</code>, ~7px at 1024px = 1px at the 140px display height, corner radius ~58px = 8px at 140px). This matches the tractoverse org landing page (<code>tractoverse/tractoverse.github.io</code>) hero frame so the PNG stands alone against any page color.</p>
+<p>Provenance: <code>data-raw/compose-hex-logo.R</code> constants (<code>BG</code>, <code>TILE_INSET</code>, <code>BORDER_W</code>, <code>BORDER_COL</code>, <code>CORNER_R</code>, <code>rounded_square_dist()</code>) and <code>compose_meta_logo()</code>; re-generated with <code>Rscript data-raw/compose-hex-logo.R --write</code>. Core artwork changed 0 px in the diff report; the 1.1% diff is exactly the new tile + ring. Bias free: hex geometry constants were MEASURED from the 2026-08 artwork; the tile/border scales are pure CSS values.</p>
+</div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
