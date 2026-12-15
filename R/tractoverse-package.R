@@ -35,5 +35,5 @@ ignore_unused_imports <- function() {
   rtists::plot3d
   riot::read_bundle
   toad::HCP1065_TR_P_R
-  bot::optimal_transport
+  bot::gmm_distance
 }
