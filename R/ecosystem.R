@@ -216,9 +216,41 @@ ecosystem_markers <- function() {
   )
 }
 
-# One node group: the box, then the label centered on it.
+# Website for each node, or NA for nodes with no tractoverse website (rvtk).
+# The six core packages link to their own site; the meta-package node links
+# back to the tractoverse site home. Links are wrapped around the whole node
+# group so the entire card is clickable, not just the label.
+ecosystem_hrefs <- function() {
+  c(
+    tractoverse = "https://tractoverse.github.io/tractoverse/",
+    fiber = "https://tractoverse.github.io/fiber/",
+    master = "https://tractoverse.github.io/master/",
+    rtists = "https://tractoverse.github.io/rtists/",
+    riot = "https://tractoverse.github.io/riot/",
+    toad = "https://tractoverse.github.io/toad/",
+    bot = "https://tractoverse.github.io/bot/",
+    rvtk = NA_character_
+  )
+}
+
+# One node group: the box, then the label centered on it. When the node has a
+# website the whole group is wrapped in an <a>, so clicking anywhere in the
+# card navigates to that package's site. `target="_blank"` keeps the current
+# page open (consistent with the site navbar's package links); the link opens
+# in a new tab when the diagram is embedded in a web page, and is inert where
+# SVG <a> navigation is unsupported (e.g. inside an <img>).
 ecosystem_node <- function(id, x, y, spec) {
+  href <- ecosystem_hrefs()[[id]]
   paste0(
+    if (!is.na(href)) {
+      paste0(
+        '<a href="',
+        href,
+        '" target="_blank" rel="noopener" aria-label="',
+        svg_escape(id),
+        ' website">'
+      )
+    },
     '<g class="node default ',
     id,
     '" id="diagram-flowchart-',
@@ -249,7 +281,8 @@ ecosystem_node <- function(id, x, y, spec) {
     spec[["ink"]],
     ' !important">',
     svg_escape(id),
-    '</text></g></g>'
+    '</text></g></g>',
+    if (!is.na(href)) "</a>"
   )
 }
 
