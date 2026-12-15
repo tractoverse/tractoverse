@@ -23,6 +23,30 @@ expect_match(svg, "fill:#333333 !important", fixed = TRUE)
 expect_false(grepl(".fiber>*", svg, fixed = TRUE))
 expect_false(grepl(".fiber span", svg, fixed = TRUE))
 
+# Every core package node (and the tractoverse hub) wraps its whole card in a
+# link to that package's website; the external rvtk node has no site to link
+# to and stays bare.
+expect_length(
+  gregexpr('<a href="https://tractoverse.github.io/', svg, fixed = TRUE)[[1]],
+  7
+)
+for (pkg in c(
+  "tractoverse",
+  "fiber",
+  "master",
+  "rtists",
+  "riot",
+  "toad",
+  "bot"
+)) {
+  expect_match(
+    svg,
+    paste0('<a href="https://tractoverse.github.io/', pkg, '/"'),
+    fixed = TRUE
+  )
+}
+expect_false(grepl('<a href="[^"]*"[^>]*><g class="node default rvtk"', svg))
+
 # The shipped diagram stores coordinates as mermaid emitted them (JS shortest
 # round-trip, e.g. 408.9289321881345) while the generator prints doubles with
 # R's %.17g (408.92893218813452). Both parse to the same double; normalize to

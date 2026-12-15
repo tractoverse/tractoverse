@@ -14,11 +14,9 @@
   only used for GitHub dev installs.
 
 * `Strong dependencies not in the CRAN or BioC software repositories: master,
-  rtists, toad, bot` — four of the six core packages are not yet on CRAN. The
-  plan is for each of fiber, master, rtists, riot, toad, bot to be submitted to
-  CRAN (fiber and riot are expected to be ready first; master, rtists, toad and
-  bot are still in development). tractoverse will be submitted once all six are
-  on CRAN.
+  rtists, toad, bot` — three of the six core packages are not yet on CRAN
+  (fiber, riot and rtists are on CRAN; master, toad and bot are still in
+  development). tractoverse will be submitted once all six are on CRAN.
 
 ## URL check note
 
