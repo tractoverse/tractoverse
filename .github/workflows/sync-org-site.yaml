@@ -33,17 +33,21 @@ jobs:
         with:
           sparse-checkout: inst/brand
 
-      - name: Configure git
-        run: |
-          git config user.name "tractoverse[bot]"
-          git config user.email "tractoverse[bot]@users.noreply.github.com"
-
       - name: Check out the org site
         uses: actions/checkout@v6
         with:
           repository: tractoverse/tractoverse.github.io
           token: ${{ secrets.ORG_SITE_PAT }}
           path: org-site
+
+      - name: Configure git
+        run: |
+          git config user.name "tractoverse[bot]"
+          git config user.email "tractoverse[bot]@users.noreply.github.com"
+          # The commit below runs inside the org-site checkout, which is a
+          # separate repository and does not inherit the identity above.
+          git -C org-site config user.name "tractoverse[bot]"
+          git -C org-site config user.email "tractoverse[bot]@users.noreply.github.com"
 
       - name: Copy brand assets
         run: |
