@@ -60,19 +60,18 @@ text.
 a time, pausing before each `master`→`main` rename for approval): -
 \[x\] Fix CI macOS link error (drop `-Wl,-all_load` on static VTK link)
 — rvtk PR \#6 (`fix/macos-all-load`, base `main`). - \[x\] Fix CI
-[`bot::optimal_transport`](https://tractoverse.github.io/bot/reference/optimal_transport.html)
-missing-export WARNING — bot PR \#1 (`placeholder/optimal-transport`,
-base `master`). - \[x\] Add mermaid dependency diagram to tractoverse
-README.qmd + build_readme (committed 0824643, pushed to
-`step6-docs-brand`). - \[x\] Decide branch protection: **per-repo, as in
-toad** (org rulesets blocked on free plan) — see *Branch protection*
-decision below. - \[x\] tractoverse: push `cb7c4aa..0824643` to
-origin/step6-docs-brand (PR \#1) — **PR \#1 MERGED → main (2026-11-15)**
-via standard merge commit `4ffdb49` after re-pushing local `main`’s 5
-previously-unpublished campaign commits (origin/main 1f32274). Added
-`workflow_dispatch` to R-CMD-check + test-coverage (`6748442`) so CI can
-be re-run manually on `main`. Merged branch deleted. - \[x\] fiber:
-pkgdown dark brand (committed 5599b11 on
+`bot::optimal_transport` missing-export WARNING — bot PR \#1
+(`placeholder/optimal-transport`, base `master`). - \[x\] Add mermaid
+dependency diagram to tractoverse README.qmd + build_readme (committed
+0824643, pushed to `step6-docs-brand`). - \[x\] Decide branch
+protection: **per-repo, as in toad** (org rulesets blocked on free plan)
+— see *Branch protection* decision below. - \[x\] tractoverse: push
+`cb7c4aa..0824643` to origin/step6-docs-brand (PR \#1) — **PR \#1 MERGED
+→ main (2026-11-15)** via standard merge commit `4ffdb49` after
+re-pushing local `main`’s 5 previously-unpublished campaign commits
+(origin/main 1f32274). Added `workflow_dispatch` to R-CMD-check +
+test-coverage (`6748442`) so CI can be re-run manually on `main`. Merged
+branch deleted. - \[x\] fiber: pkgdown dark brand (committed 5599b11 on
 `fix/bundle-set-methods-and-attributes`); **logo corrected** to authored
 `inst/brand/logos/fiber.png` + favicons regenerated + dropped obsolete
 `data-raw/logo-fiber.R` (committed f3da830). **Renamed `master`→`main`**
@@ -179,8 +178,7 @@ WARNING with `error_on=warning`). Protection requires ≥1 real R source
 file. **Unlocked via PR \#3** (`feat/optimal- transport-placeholder`,
 base `main`): ported `R/zzz.R` + `man/optimal_transport.Rd` (the
 `optimal_transport` stub from superseded PR \#1, kept for the
-meta-package’s `ignore_unused_imports()` →
-[`bot::optimal_transport`](https://tractoverse.github.io/bot/reference/optimal_transport.html)),
+meta-package’s `ignore_unused_imports()` → `bot::optimal_transport`),
 DESCRIPTION kept `RoxygenNote: 8.0.0` (removed roxygen 8.1.1’s
 auto-added `Config/roxygen2/version` — campaign precedent). CI green
 (R-CMD-check 5/5 + test-coverage), merge commit `3bb27d9` (standard
