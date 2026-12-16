@@ -13,5 +13,5 @@ if (is.na(old)) Sys.unsetenv("DEVTOOLS_LOAD") else Sys.setenv(DEVTOOLS_LOAD = ol
 # load rather than called with ::.
 expect_identical(
   tractoverse:::ignore_unused_imports(),
-  bot::optimal_transport
+  bot::gmm_distance
 )
