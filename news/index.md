@@ -11,6 +11,11 @@
   will prefer the released version instead of falling back to GitHub for
   visualization work.
 
+- `riot` 1.2.3 is now on CRAN — the `Imports` minimum is bumped to
+  `riot (>= 1.2.3)` and
+  [`install_core_packages()`](https://tractoverse.github.io/tractoverse/reference/install_core_packages.md)
+  prefers the released version.
+
 - The meta hex logo now sits on a brand-black
   ([\#0](https://github.com/tractoverse/tractoverse/issues/0)d1117)
   rounded-square tile framed by a
