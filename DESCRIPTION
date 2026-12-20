@@ -29,7 +29,7 @@ Imports:
     fiber,
     master,
     rtists,
-    riot (>= 1.2.0),
+    riot (>= 1.2.3),
     toad (>= 0.1.0),
     bot,
     png
