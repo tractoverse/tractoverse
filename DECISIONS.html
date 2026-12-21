@@ -175,6 +175,38 @@
 <p>The meta hex logo (<code>inst/brand/logos/tractoverse.png</code> == <code>man/figures/logo.png</code>) is now self-contained on any background: the artwork (hexagon outlines, disc centers, strand bundles, all 6 palette colors) is unchanged, but the canvas background moved from opaque <code>#121C18</code> to the brand <code>black</code> <code>#0d1117</code> and a rounded-square border ring is baked in (brand <code>border</code> <code>#30363d</code>, ~7px at 1024px = 1px at the 140px display height, corner radius ~58px = 8px at 140px). This matches the tractoverse org landing page (<code>tractoverse/tractoverse.github.io</code>) hero frame so the PNG stands alone against any page color.</p>
 <p>Provenance: <code>data-raw/compose-hex-logo.R</code> constants (<code>BG</code>, <code>TILE_INSET</code>, <code>BORDER_W</code>, <code>BORDER_COL</code>, <code>CORNER_R</code>, <code>rounded_square_dist()</code>) and <code>compose_meta_logo()</code>; re-generated with <code>Rscript data-raw/compose-hex-logo.R --write</code>. Core artwork changed 0 px in the diff report; the 1.1% diff is exactly the new tile + ring. Bias free: hex geometry constants were MEASURED from the 2026-08 artwork; the tile/border scales are pure CSS values.</p>
 </div>
+<div class="section level2">
+<h2 id="id_2026-12-21--talk-ecosystem-svg--model-token-limit-incident">2026-12-21 — Talk ecosystem SVG / model token-limit incident<a class="anchor" aria-label="anchor" href="#id_2026-12-21--talk-ecosystem-svg--model-token-limit-incident"></a></h2>
+<p>Trigger: a remote session repeatedly stopped with “reached a model token limit” while editing the Nov talk’s <code>ecosystem.svg</code> (bot→fiber edge, possible bot/riot box swap). Root cause was NOT the SVG: the assistant batched heavy dump probes (full edge-path <code>d</code> strings, all node rects, raw <code>&lt;g&gt;</code> markup); every follow-up response must re-absorb that accumulated tool output while composing, and the per-response output cap blew mid-turn.</p>
+<p>Fix (process): probe SVGs/XML with compact minidom one-liners printing only <code>id → label</code> rows and short geometry; never raw markup or full path dumps; at most 1-2 probes per response. The bot→fiber edge itself was already applied to all three ecosystem.svg copies and XML-validates; the bot/riot inversion was being evaluated but NOT decided when the incident hit — revisit layout from the compact node table before changing anything. 2026-12-21 (2nd): same cap blew again; even ‘compact’ probes must cap at ~8 short lines and never include whole path <code>d</code> strings or raw markup. SVG edits are done as one fully-scripted pass so stdout stays minimal.</p>
+<p>2026-12-21 - Token-limit root cause + DEFINITIVE fix (third hit). Root cause: any probe that prints SVG internals (d-strings, markup, many node rows) grows tool output; the response composing it must re-absorb ALL prior tool output and blows the per-response cap mid-turn. DEFINITIVE FIX to stop hitting this every few minutes: NEVER dump SVG internals into tool output. Do all inspection+transformation inside ONE self-contained python script that reads the file itself, rewrites attributes, and prints &lt;=1 summary line per file (swap-bot-riot.py / fixup-swap.py in scratch dir). Keep &lt;=2 tool calls per response and probe only open questions (which node owns which transform).</p>
+<p>2026-12-21 (4th, final): the next blow came from RUNNING gen-ecosystem.py — its failure path printed the ENTIRE crossing list (hundreds of tuples) into tool output, and the follow-up response re-absorbed it while composing the fix. Fixed at source: the generator now raises <code>crossing: n overlaps, first 5: [...]</code> (one line, capped). Standing rule for this workflow: EVERY script/command must print &lt;=1 short line on ANY outcome, success or failure; never re-run a heavy probe “to see” — cap before running.</p>
+</div>
+<div class="section level2">
+<h2 id="id_2026-12-21-addendum--token-limit-definitive-escalation">2026-12-21 (addendum) — token-limit definitive escalation<a class="anchor" aria-label="anchor" href="#id_2026-12-21-addendum--token-limit-definitive-escalation"></a></h2>
+<p>Repeated truncations continued even under the discipline at 442-451 because single turns still re-absorbed large tool outputs (SVG probes, crossing lists, whole-file reads) while composing narration. <strong>Escalation (2026-12-21):</strong> heavy generator iteration is DELEGATED to a subagent (fresh context, report capped at ≤6 lines); assistant turns stay at ≤2 tool calls with ≤1-line outputs; any restocked read is a sign to shrink, never to retry at the same size. The ecosystem SVG routing work was handed to a subagent this way.</p>
+</div>
+<div class="section level2">
+<h2 id="id_2026-12-21--token-limit-delegation-is-the-final-fix">2026-12-21 — token-limit: delegation is the final fix<a class="anchor" aria-label="anchor" href="#id_2026-12-21--token-limit-delegation-is-the-final-fix"></a></h2>
+<p>Root cause of every truncation: the main context re-absorbed large tool outputs (crossing lists, SVG dumps, whole-file reads) in the same turn as long prose. Diagnosis alone did not stick because retrying the same oversized pattern at the same size IS the failure mode. Structural fix now enforced: heavy iterative work (SVG routing/validation, big-file inspection) is delegated to a subagent with the task spec in a file; the main thread only ever re-absorbs a short report and tiny md5 outputs. Never retry a truncated step at the same size — shrink or delegate.</p>
+</div>
+<div class="section level2">
+<h2 id="id_2026-12-21-evening--ecosystemsvg-regeneration-with-graphviz">2026-12-21 (evening) — ecosystem.svg regeneration with graphviz<a class="anchor" aria-label="anchor" href="#id_2026-12-21-evening--ecosystemsvg-regeneration-with-graphviz"></a></h2>
+<ul><li>
+<strong>New canonical source</strong>: <code>dot</code> (graphviz) <code>.gv</code> file with <code>splines=ortho</code>, edges colored to match package signature colors, node fills at signature colors. Right angles + no crossing guaranteed by graphviz’s orthogonal router.</li>
+<li>
+<strong>Nodes</strong>: tractoverse, fiber, master, rtists, riot, toad, bot, rvtk, S7, reticulate.</li>
+<li>
+<strong>Edges</strong>: tractoverse→each core (6), fiber→master/rtists/toad/bot/riot (5), riot→rvtk (1), master/fiber/rtists/bot→S7 (4), bot/riot→reticulate (2). Total 18.</li>
+<li>
+<strong>Why graphviz</strong>: mermaid versions tried (dagre, ELK via CDN) produced either diagonal polylines or failed ELK registration; the pure-Python router failed to converge (crossings). graphviz <code>splines=ortho</code> is deterministic + verified.</li>
+<li>
+<strong>Why S7 appears</strong>: user clarification — S7 (not fiber) is the shared infrastructure hub; fiber/master/rtists/bot plug into it. reticulate: riot/bot.</li>
+<li>
+<strong>Token-cap fix (from 14:xx-16:xx)</strong>: root cause = re-absorbing large tool outputs (SVG dumps, crossing lists, whole-file reads) in long single-turn prose. Discipline recorded 2026-12-21: ≤2 tool calls/response, scripts print ≤1 line per file, never dump raw SVG internals, shrink next step on truncation.</li>
+<li>
+<strong>Follow-up</strong>: generate to all 4 copies byte-identical (verified via md5), commit+push 3 repos, verify live deploy, wire into data-raw as <code>data-raw/ecosystem-diagram.gv</code> + note provenance in NOTICE if vendored.</li>
+</ul></div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
