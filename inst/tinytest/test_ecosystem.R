@@ -1,108 +1,56 @@
 # Unit tests for the tractoverse ecosystem diagram
+#
+# The canonical diagram is `inst/brand/ecosystem.svg` (a graphviz render
+# hand-routed to zero crossings). `tractoverse_ecosystem()` must return its
+# content verbatim; these tests check the shipped file's real invariants and
+# the wrapper's fidelity.
 
-# tractoverse_ecosystem() produces the expected structure
+shipped <- tractoverse_ecosystem_file()
+expect_true(file.exists(shipped))
+expect_match(shipped, "ecosystem\\.svg$")
+
+shipped_md5 <- unname(tools::md5sum(shipped))
+
+# 10 nodes, 18 edges: the full current dependency manifest
 svg <- tractoverse_ecosystem()
-
 expect_true(is.character(svg))
 expect_true(nchar(svg) > 10000)
+expect_length(gregexpr('class="node"', svg, fixed = TRUE)[[1]], 10)
+expect_length(gregexpr('class="edge"', svg, fixed = TRUE)[[1]], 18)
 
-# Single SVG root, standalone
-expect_match(svg, '^<svg id="diagram"')
-expect_match(svg, "</svg>$")
+# tractoverse_ecosystem() returns the shipped diagram byte-for-byte
+expect_identical(svg, paste(readLines(shipped, warn = FALSE), collapse = "\n"))
 
-# The 8 nodes and 11 edges of the diagram
-expect_length(gregexpr('class="node default ', svg, fixed = TRUE)[[1]], 8)
-expect_length(gregexpr('data-et="edge"', svg, fixed = TRUE)[[1]], 11)
-
-# All seven colored labels carry pure-black ink, rvtk keeps subdued ink
-expect_length(gregexpr("fill:#000000 !important", svg, fixed = TRUE)[[1]], 7)
-expect_match(svg, ">rvtk</text>", fixed = TRUE)
-expect_match(svg, "fill:#333333 !important", fixed = TRUE)
-
-# macOS Quick Look/Preview renders black: no per-class color rules remain
-expect_false(grepl(".fiber>*", svg, fixed = TRUE))
-expect_false(grepl(".fiber span", svg, fixed = TRUE))
-
-# Every core package node (and the tractoverse hub) wraps its whole card in a
-# link to that package's website; the external rvtk node has no site to link
-# to and stays bare.
-expect_length(
-  gregexpr('<a href="https://tractoverse.github.io/', svg, fixed = TRUE)[[1]],
-  7
-)
-for (pkg in c(
+# All ten nodes present (six core packages + S7/reticulate/rvtk hubs + meta)
+for (label in c(
   "tractoverse",
   "fiber",
   "master",
   "rtists",
   "riot",
   "toad",
-  "bot"
+  "bot",
+  "S7",
+  "reticulate",
+  "rvtk"
 )) {
-  expect_match(
-    svg,
-    paste0('<a href="https://tractoverse.github.io/', pkg, '/"'),
-    fixed = TRUE
-  )
-}
-expect_false(grepl('<a href="[^"]*"[^>]*><g class="node default rvtk"', svg))
-
-# The shipped diagram stores coordinates as mermaid emitted them (JS shortest
-# round-trip, e.g. 408.9289321881345) while the generator prints doubles with
-# R's %.17g (408.92893218813452). Both parse to the same double; normalize to
-# compare geometry, not formatting.
-normalize_coords <- function(x) {
-  nums <- regmatches(x, gregexpr("-?[0-9]+(\\.[0-9]+)?", x, perl = TRUE))[[1]]
-  paste(
-    vapply(nums, function(n) sprintf("%.6f", as.numeric(n)), character(1)),
-    collapse = " "
-  )
+  expect_match(svg, paste0("<title>", label, "</title>"), fixed = TRUE)
 }
 
-edge_paths <- function(x) {
-  d <- regmatches(x, gregexpr('d="M[^"]*"', x, perl = TRUE))[[1]]
-  d[grepl('^d="M[0-9]', d)]
-}
-
-node_transforms <- function(x) {
-  regmatches(
-    x,
-    gregexpr(
-      'transform="translate\\(-?[0-9]+\\.?[0-9]*, -?[0-9]+\\.?[0-9]*\\)"',
-      x,
-      perl = TRUE
-    )
-  )[[1]]
-}
-
-# tractoverse_ecosystem() rebuilds the shipped diagram's geometry
-svg <- tractoverse_ecosystem()
-shipped <- readChar(
-  tractoverse_ecosystem_file(),
-  nchars = file.info(tractoverse_ecosystem_file())$size
+# The three infrastructure hubs carry a visible solid border
+hubs <- gregexpr('<title>(S7|reticulate|rvtk)</title>', svg)[[1]]
+expect_true(length(hubs) == 3)
+expect_length(
+  gregexpr('stroke="#64748b" stroke-width="1.6"', svg, fixed = TRUE)[[1]],
+  3
 )
 
-# Same 11 edge routes, straight and chamfered corners included.
-expect_identical(
-  unname(vapply(edge_paths(svg), normalize_coords, character(1))),
-  unname(vapply(edge_paths(shipped), normalize_coords, character(1)))
-)
-
-# Same nodes, same centers (the tractoverse hub on the left, the core family
-# on the middle column, fiber and rvtk on the right).
-expect_identical(
-  unname(vapply(node_transforms(svg), normalize_coords, character(1))),
-  unname(vapply(node_transforms(shipped), normalize_coords, character(1)))
-)
-
-# tractoverse_ecosystem_file() returns the shipped diagram
-path <- tractoverse_ecosystem_file()
-
-expect_true(file.exists(path))
-expect_match(path, "ecosystem\\.svg$")
-# Package resources load from the installed copy or the source tree under
-# load_all(); either way the file is the canonical diagram.
-expect_true(file.info(path)$size > 10000)
+# 18 edges means both directions of the manifest are drawn
+expect_length(gregexpr('class="edge"', svg, fixed = TRUE)[[1]], 18)
+expect_match(svg, "tractoverse&#45;&gt;fiber", fixed = TRUE)
+expect_match(svg, "master&#45;&gt;fiber", fixed = TRUE)
+expect_match(svg, "riot&#45;&gt;rvtk", fixed = TRUE)
+expect_match(svg, "bot&#45;&gt;reticulate", fixed = TRUE)
 
 # tractoverse_ecosystem_file() copies to a user path
 dest <- tempfile(fileext = ".svg")
@@ -111,7 +59,4 @@ result <- tractoverse_ecosystem_file(dest)
 
 expect_true(file.exists(dest))
 expect_identical(result, dest)
-expect_identical(
-  unname(tools::md5sum(dest)),
-  unname(tools::md5sum(tractoverse_ecosystem_file()))
-)
+expect_identical(unname(tools::md5sum(dest)), shipped_md5)

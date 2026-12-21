@@ -15,11 +15,11 @@ digraph ecosystem {
   riot        [label="riot",        fillcolor="#3ec4b2"];
   toad        [label="toad",        fillcolor="#ffcf1b", fontcolor="#333333"];
   bot         [label="bot",         fillcolor="#3fb950"];
-  rvtk        [label="rvtk",        fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled,dashed", penwidth=1.6, color="#64748b"];
+  rvtk        [label="rvtk",        fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled", penwidth=1.6, color="#64748b"];
 
   edge [color="#94a3b8", penwidth=1.6];
-  S7          [label="S7",          fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled,dashed", penwidth=1.6, color="#64748b"];
-  reticulate  [label="reticulate",  fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled,dashed", penwidth=1.6, color="#64748b"];
+  S7          [label="S7",          fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled", penwidth=1.6, color="#64748b"];
+  reticulate  [label="reticulate",  fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled", penwidth=1.6, color="#64748b"];
 
   // pinned column orders (invisible chains make dot respect the listing)
   { rank=same; riot rtists toad bot master; riot -> rtists -> toad -> bot -> master [style=invis]; }

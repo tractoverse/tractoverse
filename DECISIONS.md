@@ -491,3 +491,9 @@ Root cause of every truncation: the main context re-absorbed large tool outputs 
 - **Follow-up**: generate to all 4 copies byte-identical (verified via md5),
   commit+push 3 repos, verify live deploy, wire into data-raw as
   `data-raw/ecosystem-diagram.gv` + note provenance in NOTICE if vendored.
+
+## ecosystem.svg layout — token-limit incident + clean .gv (2026-12-21)
+
+- Error: two consecutive replies died at "reached a model token limit" while dumping full edge `<path d>` strings and narrating the plan. Fix (standing rule): print only compact vertex lists/counts, ≤2 tool calls per response, switch to edits as soon as the design is clear; a truncated response is a scope signal, not a retry signal.
+- data-raw/ecosystem-diagram.gv is now the clean solid-border form (win-clean.gv: invis rank chains only, no force-vertical block, no duplicate tractoverse→fiber). Verified render: 18 edges, 1 crossing (pair 7×16 = master→fiber descent at x=450.1 × bot→S7 horizontal at y=−146.09).
+- Next: structural reroute (approved): free the −204.67 lane for bot→fiber via a master→fiber port change; optionally hand-route 7×16 to reach 0 crossings; then per-edge dips (route-final2.py style) and canonical regeneration.
