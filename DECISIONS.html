@@ -207,6 +207,12 @@
 <li>
 <strong>Follow-up</strong>: generate to all 4 copies byte-identical (verified via md5), commit+push 3 repos, verify live deploy, wire into data-raw as <code>data-raw/ecosystem-diagram.gv</code> + note provenance in NOTICE if vendored.</li>
 </ul></div>
+<div class="section level2">
+<h2 id="ecosystemsvg-layout--token-limit-incident--clean-gv-2026-12-21">ecosystem.svg layout — token-limit incident + clean .gv (2026-12-21)<a class="anchor" aria-label="anchor" href="#ecosystemsvg-layout--token-limit-incident--clean-gv-2026-12-21"></a></h2>
+<ul><li>Error: two consecutive replies died at “reached a model token limit” while dumping full edge <code>&lt;path d&gt;</code> strings and narrating the plan. Fix (standing rule): print only compact vertex lists/counts, ≤2 tool calls per response, switch to edits as soon as the design is clear; a truncated response is a scope signal, not a retry signal.</li>
+<li>data-raw/ecosystem-diagram.gv is now the clean solid-border form (win-clean.gv: invis rank chains only, no force-vertical block, no duplicate tractoverse→fiber). Verified render: 18 edges, 1 crossing (pair 7×16 = master→fiber descent at x=450.1 × bot→S7 horizontal at y=−146.09).</li>
+<li>Next: structural reroute (approved): free the −204.67 lane for bot→fiber via a master→fiber port change; optionally hand-route 7×16 to reach 0 crossings; then per-edge dips (route-final2.py style) and canonical regeneration.</li>
+</ul></div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

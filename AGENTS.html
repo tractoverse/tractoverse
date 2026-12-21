@@ -137,6 +137,15 @@
 <h2 id="logo-pipeline">Logo pipeline<a class="anchor" aria-label="anchor" href="#logo-pipeline"></a></h2>
 <p>The full 6-package logo family is regenerated from scratch by a single driver: <code>Rscript data-raw/logo-family.R</code> (from repo root; <code>--pkg fiber</code> smoke-tests one). The canonical pipeline, approved art direction, and build details are recorded in DECISIONS.md under <em>Logo family</em>.</p>
 </div>
+<div class="section level2">
+<h2 id="ecosystemsvg-hand-routing-runbook-2026-12-21">ecosystem.svg hand-routing runbook (2026-12-21)<a class="anchor" aria-label="anchor" href="#ecosystemsvg-hand-routing-runbook-2026-12-21"></a></h2>
+<ul><li>Token-limit protocol (recurring): never dump raw SVG path <code>d</code> strings — print compact vertex lists/counts only (≤1–5 lines); ≤2 tool calls per response; a truncated turn is a scope signal, shrink the next step, don’t re-emit; batch independent calls together. Record protocol entries here in AGENTS.md (user preference), not DECISIONS.md.</li>
+<li>Clean 1-crossing .gv is data-raw/ecosystem-diagram.gv (win-clean form: invis rank chains only, no force-vertical block, no dup tractoverse-&gt;fiber). Renders 18 edges, 1 crossing (7x16: master-&gt;fiber descent x=450 x bot-&gt;S7 y=-137).</li>
+<li>.gv-level port hints fail (headport=n -&gt; 7/14 crossings); the fix is hand-routing the SVG via a self-contained script (explicit polylines in absolute coords + arrowhead-polygon translation + check4 verify).</li>
+<li>Final route for current render: tv-&gt;fiber lane y=-190; master-&gt;S7 y=-119; riot-&gt;rvtk y=-437; bot-&gt;fiber y=-195; master-&gt;fiber rerouted to x=698 (frees bot-&gt;fiber, kills 7x16) -&gt; expect 0 crossings.</li>
+<li>SOLVED 2026-12-21: clean render reached 0 crossings. Final hand-route (brand-routed3.svg, saved from clean-current.svg): only master-&gt;fiber and rtists-&gt;fiber change — both descend between bot-&gt;S7’s end (x=694) and rtists-&gt;S7’s descent (x=739.1): master-&gt;fiber [(453,-128) -&gt; (710,-128) -&gt; (710,-190) -&gt; (701,-190)], rtists-&gt;fiber [(445,-18) -&gt; (725,-18) -&gt; (725,-200) -&gt; (701,-200)]; arrowhead polygons translated by endpoint delta. .gv stays 1-crossing generator source; shipped SVG is the hand-routed render. route-clean.py in scratch holds the router logic.</li>
+<li>DONE 2026-12-21: ecosystem diagram at 0 crossings. Canonical SVG (md5 043ed8a0…) shipped byte-identical to inst/brand/, man/figures/, astamm.github.io/talks/2026-11-26-tractoverse/, tractoverse.github.io/. R/ecosystem.R is now a thin wrapper (tractoverse_ecosystem() returns inst/brand/ecosystem.svg content verbatim; mermaid emulator deleted). test_ecosystem.R rewritten: 27 tests, all pass (10 nodes/class=“node”, 18 edges/class=“edge”, 3 hub borders #64748b, byte-identical vs shipped, file-copy md5). Coverage 98.78%: pre-existing zero on R/attach.R same_library line 23 (out of scope; CI pins 100% so revisit).</li>
+</ul></div>
 </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

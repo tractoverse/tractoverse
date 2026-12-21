@@ -28,5 +28,6 @@ for the two deliberate ink fixes.
 ``` r
 svg <- tractoverse_ecosystem()
 cat(substr(svg, 1, 80), "...\n")
-#> <svg id="diagram" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="h ...
+#> <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+#> <!DOCTYPE svg PUBLIC "-// ...
 ```

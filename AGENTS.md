@@ -214,3 +214,41 @@ The full 6-package logo family is regenerated from scratch by a single
 driver: `Rscript data-raw/logo-family.R` (from repo root; `--pkg fiber`
 smoke-tests one). The canonical pipeline, approved art direction, and
 build details are recorded in DECISIONS.md under *Logo family*.
+
+## ecosystem.svg hand-routing runbook (2026-12-21)
+
+- Token-limit protocol (recurring): never dump raw SVG path `d` strings
+  — print compact vertex lists/counts only (≤1–5 lines); ≤2 tool calls
+  per response; a truncated turn is a scope signal, shrink the next
+  step, don’t re-emit; batch independent calls together. Record protocol
+  entries here in AGENTS.md (user preference), not DECISIONS.md.
+- Clean 1-crossing .gv is data-raw/ecosystem-diagram.gv (win-clean form:
+  invis rank chains only, no force-vertical block, no dup
+  tractoverse-\>fiber). Renders 18 edges, 1 crossing (7x16:
+  master-\>fiber descent x=450 x bot-\>S7 y=-137).
+- .gv-level port hints fail (headport=n -\> 7/14 crossings); the fix is
+  hand-routing the SVG via a self-contained script (explicit polylines
+  in absolute coords + arrowhead-polygon translation + check4 verify).
+- Final route for current render: tv-\>fiber lane y=-190; master-\>S7
+  y=-119; riot-\>rvtk y=-437; bot-\>fiber y=-195; master-\>fiber
+  rerouted to x=698 (frees bot-\>fiber, kills 7x16) -\> expect 0
+  crossings.
+- SOLVED 2026-12-21: clean render reached 0 crossings. Final hand-route
+  (brand-routed3.svg, saved from clean-current.svg): only master-\>fiber
+  and rtists-\>fiber change — both descend between bot-\>S7’s end
+  (x=694) and rtists-\>S7’s descent (x=739.1): master-\>fiber
+  \[(453,-128) -\> (710,-128) -\> (710,-190) -\> (701,-190)\],
+  rtists-\>fiber \[(445,-18) -\> (725,-18) -\> (725,-200) -\>
+  (701,-200)\]; arrowhead polygons translated by endpoint delta. .gv
+  stays 1-crossing generator source; shipped SVG is the hand-routed
+  render. route-clean.py in scratch holds the router logic.
+- DONE 2026-12-21: ecosystem diagram at 0 crossings. Canonical SVG (md5
+  043ed8a0…) shipped byte-identical to inst/brand/, man/figures/,
+  astamm.github.io/talks/2026-11-26-tractoverse/,
+  tractoverse.github.io/. R/ecosystem.R is now a thin wrapper
+  (tractoverse_ecosystem() returns inst/brand/ecosystem.svg content
+  verbatim; mermaid emulator deleted). test_ecosystem.R rewritten: 27
+  tests, all pass (10 nodes/class=“node”, 18 edges/class=“edge”, 3 hub
+  borders \#64748b, byte-identical vs shipped, file-copy md5). Coverage
+  98.78%: pre-existing zero on R/attach.R same_library line 23 (out of
+  scope; CI pins 100% so revisit).
