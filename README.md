@@ -42,8 +42,7 @@ Dependencies among the family: `fiber` is the root, providing the shared
 data structures; `master`, `rtists`, `toad` and `riot` all build on
 `fiber`; `riot` additionally depends on the external `rvtk` package for
 data I/O; and `tractoverse` (the meta-package) imports all six core
-packages. `bot` currently declares no dependencies (it will build on
-`fiber` as its statistical methods land).
+packages. `bot` will build on `fiber` as its statistical methods land.
 
 ## Installation
 
