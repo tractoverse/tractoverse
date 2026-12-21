@@ -15,5 +15,5 @@
 }
 
 is_loading_for_tests <- function() {
-  !interactive() && identical(Sys.getenv("DEVTOOLS_LOAD"), "tractoverse")
+  identical(Sys.getenv("DEVTOOLS_LOAD"), "tractoverse")
 }
