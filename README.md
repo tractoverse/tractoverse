@@ -34,7 +34,8 @@ the individual package websites and applications. See
 `[tractoverse_brand()]` and `[tractoverse_theme()]`.
 
 ![The tractoverse ecosystem: tractoverse links fiber, master, rtists,
-riot, toad, bot; master, rtists, toad and riot link fiber; riot links
+riot, toad, bot; all packages plug into fiber’s S7 data structures; riot
+and bot plug into reticulate; riot links
 rvtk](man/figures/ecosystem.svg)
 
 Dependencies among the family: `fiber` is the root, providing the shared
