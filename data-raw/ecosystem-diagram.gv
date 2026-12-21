@@ -1,0 +1,37 @@
+digraph ecosystem {
+  rankdir=LR;
+  splines=ortho;
+  nodesep=0.55;
+  ranksep=3.2;
+  graph [pad="0.35"];
+
+  node [shape=box, style="rounded,filled", fontname="Helvetica Neue",
+        fontsize=17, fontcolor=white, penwidth=0, margin="0.3,0.18"];
+
+  tractoverse [label="tractoverse", fillcolor="#14532d"];
+  fiber       [label="fiber",       fillcolor="#59aaea"];
+  master      [label="master",      fillcolor="#ff9441"];
+  rtists      [label="rtists",      fillcolor="#a980fc"];
+  riot        [label="riot",        fillcolor="#3ec4b2"];
+  toad        [label="toad",        fillcolor="#ffcf1b", fontcolor="#333333"];
+  bot         [label="bot",         fillcolor="#3fb950"];
+  rvtk        [label="rvtk",        fillcolor="#ffffff", fontcolor="#334155"];
+
+  edge [color="#94a3b8", penwidth=1.6];
+  S7          [label="S7",          fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled,dashed", penwidth=1.6, color="#64748b"];
+  reticulate  [label="reticulate",  fillcolor="#ffffff", fontcolor="#334155", style="rounded,filled,dashed", penwidth=1.6, color="#64748b"];
+
+  { rank=same; master rtists toad bot riot fiber; }
+  { rank=same; S7 reticulate rvtk; }
+
+  // force vertical order in middle column: fiber top -> toad bottom
+  edge [style=invis, weight=100];
+  fiber -> master; master -> rtists; rtists -> toad; toad -> bot; bot -> riot;
+
+  edge [style="", color="#94a3b8", penwidth=1.6, weight=2];
+  tractoverse -> { master rtists toad bot riot fiber };
+  { master rtists toad bot riot } -> fiber;
+  riot -> rvtk;
+  { master fiber rtists bot } -> S7;
+  { bot riot } -> reticulate;
+}
