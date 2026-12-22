@@ -422,6 +422,16 @@ Provenance: `data-raw/compose-hex-logo.R` constants (`BG`, `TILE_INSET`,
 exactly the new tile + ring. Bias free: hex geometry constants were MEASURED
 from the 2026-08 artwork; the tile/border scales are pure CSS values.
 
+## 2026-12-22 — CRAN status snapshot (before any submission work)
+
+- fiber 0.3.0, riot 1.2.3, rtists 0.1.0 are on CRAN.
+- **master 0.1.0, toad 0.1.0, bot 0.1.0 are submitted** — all three found in
+  CRAN's `incoming/newbies` stage (2026-12-22 sweep). Not yet published.
+- Imports (from repo DESCRIPTIONs): bot = S7, fiber, reticulate, stats (no
+  master dep); master = S7, cli, fiber, rlang; toad = fiber. So the removal of
+  `Remotes:` from the meta-package can proceed once these three publish — the
+  strong deps will then all resolve on CRAN.
+
 ## 2026-12-21 — Talk ecosystem SVG / model token-limit incident
 
 Trigger: a remote session repeatedly stopped with "reached a model token
