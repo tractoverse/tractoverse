@@ -134,10 +134,12 @@ recorded in the logo build notes in DECISIONS.md.
 
 ## CRAN release (v0.1.0, in progress)
 
-- **Blockers before submission**: the four core packages master, rtists,
-  toad, bot are NOT on CRAN (fiber, riot are); CRAN rejects a
-  meta-package whose Imports include non-CRAN strong deps. Each must be
-  submitted to CRAN first, or tractoverse’s Imports adjusted.
+- **CRAN status (2026-12-22)**: fiber 0.3.0, riot 1.2.3, rtists 0.1.0
+  are published. master 0.1.0, toad 0.1.0, bot 0.1.0 are submitted and
+  sitting in CRAN `incoming/newbies` (not yet published). The
+  meta-package’s own submission stays blocked until those three publish
+  — CRAN rejects a meta-package whose Imports include non-CRAN strong
+  deps.
 
 - **`Remotes:` must be removed from DESCRIPTION before submission** —
   CRAN’s incoming check flags it (“Unknown, possibly misspelled,

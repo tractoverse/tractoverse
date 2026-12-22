@@ -112,7 +112,7 @@
 </ul></div>
 <div class="section level2">
 <h2 id="cran-release-v010-in-progress">CRAN release (v0.1.0, in progress)<a class="anchor" aria-label="anchor" href="#cran-release-v010-in-progress"></a></h2>
-<ul><li><p><strong>Blockers before submission</strong>: the four core packages master, rtists, toad, bot are NOT on CRAN (fiber, riot are); CRAN rejects a meta-package whose Imports include non-CRAN strong deps. Each must be submitted to CRAN first, or tractoverse’s Imports adjusted.</p></li>
+<ul><li><p><strong>CRAN status (2026-12-22)</strong>: fiber 0.3.0, riot 1.2.3, rtists 0.1.0 are published. master 0.1.0, toad 0.1.0, bot 0.1.0 are submitted and sitting in CRAN <code>incoming/newbies</code> (not yet published). The meta-package’s own submission stays blocked until those three publish — CRAN rejects a meta-package whose Imports include non-CRAN strong deps.</p></li>
 <li><p><strong><code>Remotes:</code> must be removed from DESCRIPTION before submission</strong> — CRAN’s incoming check flags it (“Unknown, possibly misspelled, fields”); it exists only for GitHub dev installs.</p></li>
 <li><p>The org-root URL <code>https://tractoverse.github.io/</code> is a 404 (no Pages site at the org root): use <code>https://tractoverse.github.io/tractoverse/</code> instead. Fixed everywhere in PR #18 (DESCRIPTION URL, <code>man/tractoverse-package.Rd</code>, README/qmd, <code>inst/brand/_brand.yml</code> <code>meta.link.home</code>).</p></li>
 <li><p><code>CODE_OF_CONDUCT.md</code> lives at repo root and is <code>.Rbuildignore</code>’d (kept on GitHub + pkgdown site, excluded from the CRAN tarball to avoid the “non-standard file at top level” NOTE). README links it via the GitHub blob URL (always 200 after push), not the pkgdown URL (site may lag).</p></li>
